@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>13 Yapon Vərdişi</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="13 Vərdiş">
+<meta name="theme-color" content="#f6f1e7">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#2b2622;--mute:#7a6f63;--line:#e4dccd;--red:#b8352b;--green:#4c7a4f;--gold:#a67a2c}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1a17;--card:#27231f;--ink:#f1ebe0;--mute:#a69b8c;--line:#3a342d;--red:#e0675c;--green:#7fb583;--gold:#d9ae5c}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,system-ui,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(env(safe-area-inset-bottom) + 28px)}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 6px}
+h1{font-size:26px;margin:0;letter-spacing:-.3px}
+h1 span{color:var(--red)}
+.sub{color:var(--mute);font-size:14px;margin-top:2px}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--green);transition:width .3s}
+.cnt{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:6px;margin:12px 0;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+nav button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 4px;border-radius:12px;font-size:14px;font-weight:600;font-family:inherit}
+nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card.today{border:2px solid var(--red)}
+.top{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700}
+.card.done .num{background:var(--green)}
+.card h2{font-size:19px;margin:0;line-height:1.25}
+.jp{font-size:13px;color:var(--gold);font-weight:600;margin-top:2px}
+.rule{margin:12px 0 0;font-weight:600}
+.more{display:none;margin-top:6px}
+.card.open .more{display:block}
+.more p{margin:10px 0}
+.more b{color:var(--gold)}
+.row{display:flex;gap:8px;margin-top:12px}
+.row button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:11px 12px;border-radius:12px;font-size:14px;font-weight:600;font-family:inherit}
+.row .chk{flex:1;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.card.done .chk{background:var(--green);border-color:var(--green);color:#fff}
+.big{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:var(--red);font-weight:700;margin-bottom:8px}
+.q{background:var(--bg);border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:15px}
+.q b{color:var(--red)}
+ol.steps{padding-left:20px;margin:8px 0}
+.sum li{margin:8px 0}
+.sum b{color:var(--gold)}
+.pbtn{display:block;width:100%;border:1px solid var(--line);background:transparent;color:var(--mute);padding:12px;border-radius:12px;font-size:14px;font-weight:600;margin-top:10px;font-family:inherit}
+.hide{display:none}
+.foot{color:var(--mute);font-size:12px;text-align:center;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>13 Yapon <span>Vərdişi</span></h1>
+  <div class="sub">Sakit, mənalı və dərin həyat üçün kiçik vərdişlər</div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="cnt" id="cnt"></div>
+</header>
+<nav>
+  <button data-t="today" class="on">Bu gün</button>
+  <button data-t="all">Hamısı</button>
+  <button data-t="sum">Xülasə</button>
+</nav>
+<section id="tab-today"></section>
+<section id="tab-all" class="hide"></section>
+<section id="tab-sum" class="hide"></section>
+<div class="foot">Mənbə: "Bu 13 Japon Alışkanlığı Hayatınızı Gerçekten Değiştirebilir" (Samurayın Yolu). Hamısını bir anda etmək lazım deyil, ən çox toxunanı seç və gülünc dərəcədə kiçik başla.</div>
+</div>
+
+<script>
+var H=[
+{t:"Kaizen: kiçik addımların sənəti",jp:"Hər gün 1% yaxşılaşma",
+ r:"Hədəfi gülünc dərəcədə kiçilt və hər gün eyni vaxtda et.",
+ w:"Kaizen davamlı yaxşılaşma deməkdir. Böyük hədəflər həvəs istəyir, həvəs isə bir gün bitir. Kiçik addım gün pis keçsə də, yorğun olsan da atıla bilər və hər addım özünə verdiyin sözü tutduğunu sübut edir. Toyota dünyanın ən uğurlu avtomobil istehsalçılarından biri oldusa, bunu inqilabi sıçrayışlara yox, hər işçinin hər gün bir şeyi azca yaxşı etməsinə borcludur.",
+ a:"İnkişaf etdirmək istədiyin bacarığı yaz, sonra hədəfi komik dərəcədə kiçilt: 1 şınav, gündə 1 səhifə, 1 söz. Hər gün eyni saatda et.",
+ ex:"Gündə 1 səhifə = ildə 365 səhifə."},
+{t:"İkigay: yaşama səbəbin",jp:"Səhər yatağdan qalxma səbəbi",
+ r:"Dörd sualı cavabla: nəyi sevirəm, nəyi yaxşı edirəm, dünyanın nəyə ehtiyacı var, bunun müqabilində nə qazana bilərəm.",
+ w:"Okinavada insanların çoxu 'İkigayın nədir?' sualına tərəddüd etmədən cavab verir. Tədqiqatçılar məqsəd hissini uzunömürlülüyün əsas səbəblərindən sayır. İkigay böyük ambisiya deyil: bağçaya baxmaq, uşaqlara nəsə öyrətmək, nəvələrlə söhbət ola bilər. Əsas odur ki, bu səninkidir, cəmiyyətin dəyərli dediyi şey yox. İkigay sabit deyil, 20 yaşında və 50 yaşında fərqli ola bilər.",
+ a:"Kağıza bir-birinə keçən dörd dairə çək və dörd sualın cavabını yaz. Hamısını bu gün tapmaq lazım deyil, sualları verməyə başlamaq kifayətdir.",
+ ex:"Sevdiyin + yaxşı etdiyin + lazım olan + qazanc gətirən = ikigay."},
+{t:"Hara haçi bu: 80% qaydası",jp:"Doymadan əvvəl dayan",
+ r:"Yalnız 80% doyana qədər ye. Partlayana və ya tam tox olana qədər yox.",
+ w:"Beynin doyduğunu anlaması təxminən 20 dəqiqə çəkir. Tam doyana qədər yesən, ehtiyacından 20% çox yemiş olursan. Bu artıq çəkiyə, yorğunluğa və daha tez qocalmağa çevrilir. Bu pəhriz deyil, fərqindəlik anıdır. Özündən soruş: hələ ac mıyam, yoxsa boşqabda yemək qalıb deyə yeyirəm?",
+ a:"Növbəti yeməkdə hər tikədən sonra çəngəli stola burax. Yavaş çeynə. Porsiyanın yarısında 30 saniyə dayanıb soruş: nə qədər doydum?",
+ ex:"Çəngəl fasiləsi."},
+{t:"Şinrin-yoku: meşədə çimmək",jp:"Təbiətdə olmaq",
+ r:"Telefonsuz, hədəfsiz, 20 dəqiqə yavaş gəz və ətrafa bax.",
+ w:"Yaponiyada həkimlər bunu real müalicə kimi təyin edir. Bu nə gəzinti, nə qaçışdır, sadəcə təbiətin içində olmaqdır. Ağacların arasında kortizol düşür, təzyiq azalır, immunitet güclənir, əhval yaxşılaşır. Tədqiqatçılar bunu ağacların buraxdığı fitonsidlərlə bağlayır. Real meşə şərt deyil: ağaclı park, yaşıl küçə də olur.",
+ a:"Bu həftə bir gün seç. Ağaclı bir yer tap, telefonu evdə burax və 20 dəqiqə yavaş gəz. Yarpaqların rəngini, havanın qoxusunu, səsləri hiss et. Heç nəyi təhlil etmə.",
+ ex:"Ekransız 20 dəqiqə."},
+{t:"Vabi-sabi: qüsurun gözəlliyi",jp:"Mükəmməlliyi buraxmaq",
+ r:"Natamam və qüsurlu şeylərdə gözəllik axtar.",
+ w:"Çatlamış fincan xarab olmayıb, yaşanıb. Köhnə taxta stol viran deyil, hekayələrlə doludur. Əlindəki cızıqlar çatışmazlıq deyil, həyatının xəritəsidir. Vabi-sabi sənə yetərsiz olduğuna inanmaqdan əl çəkib olanı olduğu kimi görməyi öyrədir. Qüsurunu qəbul edən adam paradoksal olaraq daha çox yol gedir, çünki uğursuzluq qorxusu azalır və qeyri-kamil də olsa başlayır.",
+ a:"Bu gün evində və ya özündə qüsurlu bir şey tap: divarda çatlaq, çapıq, əzik stəkan. Dayanıb soruş: burada gözəl olan nədir? Bu mənə nə danışır? Cavabı yaz.",
+ ex:"Başlayan həmişə gözləyəndən irəlidədir."},
+{t:"Gaman: çətinlikdə vüqar",jp:"Şikayətsiz dözüm",
+ r:"Çətinliyi şikayət etmədən, sakit və vüqarlı keç.",
+ w:"Gaman ağrını inkar etmək deyil. Bu, ağrının səni idarə etməsinə imkan verməməkdir: 'Bəli, bu çətindir, amma öhdəsindən gələcəyəm'. Hər şikayət səni qurbanlıq hekayəsində möhkəmləndirir. Dərdi dostla bölüşmək dəyərlidir, amma dərd bölüşmək ilə dərdin içində yaşamaq eyni şey deyil: biri yüngülləşdirir, digəri eyni yarani qaşıyır.",
+ a:"Bir gün boyu səslə şikayət etməməyi sına. Nəsə düz getmirsə, daxilən fərq et və soruş: mən nə edə bilərəm? Reallıq qavrayışının necə dəyişdiyini izlə.",
+ ex:"Güclü olmaq üçün tamaşaçı lazım deyil."},
+{t:"Omoyari: əməldə empatiya",jp:"Gündəlik kiçik nəzakət",
+ r:"Etməzdən əvvəl soruş: bu başqalarına necə təsir edir?",
+ w:"Omoyari, qarşındakının nəyə ehtiyacı olduğunu o demədən hiss etməkdir. Məcburiyyətdən yox, davranışlarının dalğa kimi yayıldığını bildiyin üçün mehriban olmaq. Yalnız özünü düşünməyi dayandıranda problemlərin kiçilir və özünü daha böyük bir şeyin parçası kimi hiss edirsən. Musiqim çox yüksəkdirmi? Yolu tıxayıram? Burranı tapdığımdan təmiz buraxıram?",
+ a:"Bu gün heç kimin bilməyəcəyi bir yaxşılıq et: kiminsə atdığı zibili götür, qapını tut, səbəbsiz birinə isti mesaj yaz. Səssizcə et və fərqi hiss et.",
+ ex:"Görünməz jest."},
+{t:"Kintsuqi: çatlaqlardakı qızıl",jp:"Qırıqlar hekayənin parçasıdır",
+ r:"Çatlaqlarını gizlətmə, onlar parlasın.",
+ w:"Kintsuqi sınmış keramikanı qızılla təmir etmə sənətidir: qab atılmır, çatlaqlar gizlədilmir, qızılla doldurulur və qab əvvəlkindən də qiymətli olur. Bu, həyatın metaforasıdır. Sınırsan, uğursuz olursan, zərbə alırsan, amma bunların heç biri səni dəyərsiz etmir, səni real edir. Ən güclü insanlar heç sınmayanlar deyil, sınıb özünü yenidən toplayanlar və içində o qızılı daşıyanlardır.",
+ a:"Çatlaqlarından birinə, bir uğursuzluğa, ağrılı təcrübəyə və ya səhvə qısa məktub yaz. Sənə öyrətdiyinə görə təşəkkür et. Səni necə gücləndirdi? İndi nəyi bilirsən ki, əvvəl bilmirdin?",
+ ex:"Qırıq deyilsən, oluyorsan."},
+{t:"Mottainai: var olana hörmət",jp:"Atma, təkrar işlət, təkrar emal et, hörmət göstər",
+ r:"Nəyisə almazdan əvvəl soruş: buna həqiqətən ehtiyacım var, yoxsa bu yalnız anın həyəcanıdır?",
+ w:"Mottainai, boşa gedən şeyin ardınca hiss olunan təəssüf hissidir: yeməyi, təmir oluna biləcək əşyanı, mənalı keçə biləcək vaxtı. Dörd prinsipi var: atma, yenidən işlət, təkrar emal et və hörmət göstər. Bu simiclik deyil, əşyalara, resurslara və hər əşyanın arxasındakı əmələ hörmətdir. Mottainai ilə yaşayanda yenini qovmağı özbaşına dayandırırsan, çünki hər şeyin artıq əlində olduğunu görürsən. Xoşbəxtlik daha çox ilə yox, kifayət ilə başlayır.",
+ a:"Evdə bir otaq seç. Uzun müddət işlətmədiyin 3 əşya götür. Hər birini əlinə al və soruş: bunu işlədə bilərəm? Ehtiyacı olana verə bilərəm? Cavab bəlidirsə, bu gün et.",
+ ex:"Minnətdarlıq auditi."},
+{t:"Ma: boşluğun gücü",jp:"Boşluq çatışmazlıq deyil, imkandır",
+ r:"Ətrafında boşluq yarat. Aydınlıq orada yaşayır.",
+ w:"Yapon estetikasında boş sahəyə 'ma' deyilir. Bu, nəyinsə yoxluğu deyil, imkanın varlığıdır: qalan hər şeyin nəfəs almasını təmin edən şeydir. Dağınıq mühit stress hormonu kortizolu artırır, sadə mühit isə narahatlığı azaldıb diqqəti artırır. Gözə dəyən hər obyekt beyindən kiçik bir diqqət tələb edir, çox obyekt olanda beyin gün başlamamış yorulur. Fiziki dağınıqlığı götürəndə zehni dağınıqlıq da azalır.",
+ a:"Bu gün iş masandan və ya komodinindən orada işi olmayan 5 əşyanı götür. Atma, sadəcə siyirtməyə və ya başqa otağa qoy. Bu boşluqla bir neçə gün yaşa və fikrinin necə dəyişdiyinə bax.",
+ ex:"Beş əşya."},
+{t:"Nenki: səbir super gücdür",jp:"İllərin təcrübəsi",
+ r:"Bir işə illərini verməyə hazır ol. Ustalıq tələsmir.",
+ w:"Nenki, sürətli nəticə vədi olmadan, ani mükafat gözləmədən illərini, bəzən onilliklərini bir işə verməyə razı olmaqdır. Ustalıq tez gəlmir və bu problem deyil, şərtdir. 30 ildir suşi hazırlayan usta o illərə peşman deyil, çünki onu bugünkü edən məhz onlardır. Yaponiyada belə insana 'şokunin' (öz işinin ustası) deyilir. Nenki ilə sual dəyişir: 'nə vaxt yaxşı olacağam?' əvəzinə 'bu gün dünəndən nəyi daha yaxşı etdim?'.",
+ a:"Öyrənmək istədiyin yalnız bir iş seç (3 yox, 5 yox, 1). Hər axşam bir müşahidə yaz: bu gün dünəndən nəyi daha yaxşı etdim? Özünü ümumi qiymətləndirmə, yalnız kiçik irəliləyişi qeyd et.",
+ ex:"Ustalıq dəftəri. Bir aydan sonra yenidən oxu."},
+{t:"İçigo içie: bu an təkrarlanmaz",jp:"Bir dəfəlik görüş",
+ r:"Bu gün bir anı tam yaşamaq qərarı ver.",
+ w:"İçigo içie, 'bu an, məhz bu an bir daha heç vaxt olmayacaq' deməkdir. Bu insanla görüş, bu söhbət, bu gün batımı, bu fincan çay yalnız bir dəfə yaşanır. Anlayanda hüznlə minnətdarlıq qarışığı hiss edirsən, çünki neçə anı qaçırdığını xatırlayırsan: ağlın başqa yerdə olanda keçən söhbətlər, telefona baxarkən itən gün batımları. Bu, meditasiya və ya texnika deyil, sadəcə burada olmaq qərarıdır. Bu, çay mərasimindən gəlir: hər fincan çay unikal sayılır.",
+ a:"Bu gün bir an seç: səhər yeməyi, dostla söhbət, gəzinti. Əvvəlcədən qərar ver: bu anda tam burada olacağam. Telefonu yığ, növbəti işi düşünmə. Dadı, səsi, hissi fərq et.",
+ ex:"Tam bir an."},
+{t:"Oyasumi ritualı: günü şüurlu bağla",jp:"Günün müqəddəs bağlanışı",
+ r:"Gün bitdi. Burax, dincələ bilərsən. Bunu bədənə və zehnə bildir.",
+ w:"Yaponiyada günün sonuna xüsusi əhəmiyyət verilir: sadəcə yatmaq yox, hərəkətdən dincəlməyə keçid ritualı. Müəllif günü bitirmədiyini, sadəcə içinə düşdüyünü gördü: gözləri qapanana qədər telefonda sürüşdürür, ekranla yuxuya gedirdi. Beyin heç 'gün bitdi' siqnalını almırdı. Ritual istənilən ola bilər: isti vanna (ofuro), sakit çay, gündəlik yazmaq, dəstləmək, yatmazdan əvvəl bir neçə dəqiqə sükut. Yeganə ölçü: səni sakitləşdirsin və ekrandan uzaqlaşdırsın.",
+ a:"Hər axşam yatmazdan əvvəl özünə üç sual ver və tək sözlə də olsa yaz: 1) Bu gün yaxşı nə var idi? 2) Kiçik də olsa nə ilə fəxr edə bilərəm? 3) Sabah nəyi fərqli etmək istəyirəm?",
+ ex:"Üç sual, üç dəqiqə. Ən azı bir həftə sına."}
+];
+var SUM=[
+"Kaizen: hər gün bir az yaxşı ol, heç vaxt dayanma.",
+"İkigay: oyanma səbəbini tap, bu həyatın pusulasıdır.",
+"Hara haçi bu: özünü bir az erkən dayandır, bədən illər sonra təşəkkür edəcək.",
+"Şinrin-yoku: ağacların yanına get, telefonsuz, məqsədsiz, sadəcə orada ol.",
+"Vabi-sabi: gözəllik qüsurda yaşayır, ideal ardınca qaçmağı burax.",
+"Gaman: çətinlik yolun parçasıdır, onu şikayətlə yox, vüqarla keç.",
+"Omoyari: davranışlarının başqalarına təsirini düşün, yaxşılıq dalğaları yarat.",
+"Kintsuqi: çatlaqlar qızıldır, yaraların zəiflik yox, hekayəndir.",
+"Mottainai: var olana hörmət et. Bu kifayətdir, sandığından çoxdur.",
+"Ma: ətrafında boşluq yarat, aydınlıq orada yaşayır.",
+"Nenki: illərə çatacaq səbir topla, ustalıq tələsmir.",
+"İçigo içie: bu anda tam ol.",
+"Oyasumi: günü şüurla bağla, səhər axşamdan başlayır."
+];
+var KEY="yapon13.v2", S={};
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){S={}}S.tried=S.tried||{};S.days=S.days||{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function dstr(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function todayIdx(){var d=new Date(),s=new Date(d.getFullYear(),0,0);return Math.floor((d-s)/86400000)%13}
+function nTried(){return Object.keys(S.tried).filter(function(k){return S.tried[k]}).length}
+function streak(){var n=0,d=new Date();if(!S.days[dstr(d)])d.setDate(d.getDate()-1);while(S.days[dstr(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function card(h,i,open,cls,label,isDone){
+  return '<div class="card'+(isDone?' done':'')+(open?' open':'')+(cls?' '+cls:'')+'" data-i="'+i+'">'+
+  '<div class="top"><div class="num">'+(isDone?'✓':(i+1))+'</div><div><h2>'+h.t+'</h2><div class="jp">'+h.jp+'</div></div></div>'+
+  '<p class="rule">'+h.r+'</p>'+
+  '<div class="more"><p><b>Mənası.</b> '+h.w+'</p><p><b>Kiçik təcrübə.</b> '+h.a+'</p><div class="q">'+h.ex+'</div></div>'+
+  '<div class="row"><button class="chk" data-act="chk">'+label+'</button><button data-act="more">'+(open?'Gizlət':'Ətraflı')+'</button></div></div>';
+}
+function render(){
+  var n=nTried(),ti=todayIdx(),ds=dstr(new Date()),dd=!!S.days[ds];
+  $('bar').style.width=(n/13*100)+'%';
+  $('cnt').textContent=n+' / 13 vərdiş sınanıb'+(streak()?' · ardıcıl '+streak()+' gün':'');
+  var t='<div class="big">Bu günün vərdişi</div>'+card(H[ti],ti,true,'today',dd?'Bu gün etdim ✓':'Bu gün etdim',dd);
+  $('tab-today').innerHTML=t;
+  var a='';for(var i=0;i<13;i++)a+=card(H[i],i,false,'',S.tried[i]?'Sınadım ✓':'Sınadım',!!S.tried[i]);
+  a+='<button class="pbtn" data-act="reset">Qeydləri sıfırla</button>';
+  $('tab-all').innerHTML=a;
+  var s='<div class="card sum"><h2>Qısa xülasə</h2><ol>';
+  for(var j=0;j<13;j++){var p=SUM[j].split(': ');s+='<li><b>'+p[0]+':</b> '+p.slice(1).join(': ')+'</li>'}
+  s+='</ol><p>Hamısını eyni anda etmək lazım deyil. Tək bir vərdişlə başla, ən çox toxunanı seç. Gülünc dərəcədə kiçik bir şeydən başla, onu həyatının parçasına çevir, sonra növbətini əlavə et.</p><p><b>Əsas fikir:</b> həqiqi dəyişikliyin sirri daha çox iş görmək deyil, kiçik şeyləri müntəzəm və səssizcə etməkdir.</p></div>';
+  $('tab-sum').innerHTML=s;
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-act],nav button');if(!b)return;
+  if(b.dataset.t){
+    document.querySelectorAll('nav button').forEach(function(x){x.classList.toggle('on',x===b)});
+    ['today','all','sum'].forEach(function(k){$('tab-'+k).classList.toggle('hide',k!==b.dataset.t)});
+    window.scrollTo(0,0);return}
+  var act=b.dataset.act,c=b.closest('.card'),i=c?c.dataset.i:null;
+  if(act==='chk'){
+    var inToday=!!b.closest('#tab-today');
+    if(inToday){var ds=dstr(new Date());S.days[ds]=!S.days[ds];if(S.days[ds])S.tried[i]=true}
+    else{S.tried[i]=!S.tried[i]}
+    save();render();return}
+  if(act==='more'){c.classList.toggle('open');b.textContent=c.classList.contains('open')?'Gizlət':'Ətraflı';return}
+  if(act==='reset'){S={tried:{},days:{}};save();render()}
+});
+load();render();
+(function(){try{var c=document.createElement("canvas");c.width=c.height=180;var x=c.getContext("2d");x.fillStyle="#f6f1e7";x.fillRect(0,0,180,180);x.fillStyle="#b8352b";x.beginPath();x.arc(90,90,51,0,7);x.fill();var l=document.createElement("link");l.rel="apple-touch-icon";l.href=c.toDataURL("image/png");document.head.appendChild(l)}catch(e){}})();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+</script>
+</body>
+</html>
